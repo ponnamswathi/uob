@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="debug">
+	<Property name="APP_LOG_ROOT">${APP_LOG_ROOT:${APP_LOG_ROOT:./Logs}}</Property>
+<!--	mvn spring-boot:run -DAPP_LOG_ROOT=/somepath/
+		<Property name="APP_LOG_ROOT" value="${sys:APP_LOG_ROOT:-logs}" />-->
+	<Appenders>
+		<Console name="LogToConsole" target="SYSTEM_OUT">
+			<PatternLayout 
+			 pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"  />
+		</Console>
+		 <File name="consoleLogToFile"
+			fileName="${APP_LOG_ROOT}/CBACM_CustomConsole.log" append="false">
+		<PatternLayout>
+			
+				<Pattern>%d %p %c{1.}-%L [%t] %m%n</Pattern>
+			</PatternLayout>
+		</File>
+		<RollingFile name="rollingFile"
+			fileName="${APP_LOG_ROOT}/CBACM_CustomService.log"
+			filePattern="${APP_LOG_ROOT}/CBACM_CustomService.%i.log"
+			ignoreExceptions="false">
+			<PatternLayout>
+				<Pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %c{2}-%L %p %m%n</Pattern>
+			</PatternLayout>
+			<Policies>
+				<SizeBasedTriggeringPolicy size="15MB" />
+			</Policies>
+			<DefaultRolloverStrategy max="20" />
+		</RollingFile>
+				<RollingFile name="auditFile"
+			fileName="${APP_LOG_ROOT}/CBACM_ChinawallAudit.log"
+			filePattern="${APP_LOG_ROOT}/CBACM_ChinawallAudit.%i.log"
+			ignoreExceptions="false">
+			<PatternLayout>
+				<Pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %c{2}-%L %p %m%n</Pattern>
+			</PatternLayout>
+			<Policies>
+				<SizeBasedTriggeringPolicy size="5MB" />
+			</Policies>
+			<DefaultRolloverStrategy max="5" />
+		</RollingFile>
+	</Appenders>
+	<Loggers>
+		<Logger name="com.audit" level="info" additivity="false">
+			<AppenderRef ref="auditFile" />
+		</Logger>
+		<Logger name="com.avaya" level="debug" additivity="false">
+			<AppenderRef ref="rollingFile" />
+		</Logger>
+		<Logger name="org.springframework.boot" level="warn" additivity="false">
+			<AppenderRef ref="rollingFile" />
+		</Logger>
+		 <Root level="warn">
+			<AppenderRef ref="rollingFile" />
+		</Root>  
+	</Loggers>
+</Configuration>

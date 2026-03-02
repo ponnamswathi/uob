@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="debug">
+	<Appenders>
+		<Console name="LogToConsole" target="SYSTEM_OUT">
+			<PatternLayout 
+			 pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"  />
+		</Console>
+		 <File name="consoleLogToFile"
+			fileName="/opt/AvayaCustom/CBAEWTServiceID/Logs/CBAEWTConsole.log" append="false">
+		<PatternLayout>
+			
+				<Pattern>%d %p %c{1.}-%L [%t] %m%n</Pattern>
+			</PatternLayout>
+		</File>
+		<RollingFile name="rollingFile"
+			fileName="/opt/AvayaCustom/CBAEWTServiceID/Logs/CBAEWTService.log"
+			filePattern="/opt/AvayaCustom/CBAEWTServiceID/Logs/CBAEWTService.%i.log"
+			ignoreExceptions="false">
+			<PatternLayout>
+				<Pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %c{2}-%L %p %m%n</Pattern>
+			</PatternLayout>
+			<Policies>
+				<SizeBasedTriggeringPolicy size="30MB" />
+			</Policies>
+			<DefaultRolloverStrategy max="30" />
+		</RollingFile>
+				
+	</Appenders>
+	<Loggers>
+	<Logger name="com.avaya" level="debug" additivity="false">
+			<AppenderRef ref="rollingFile" />
+		</Logger>
+		<Logger name="org.springframework.boot" level="warn" additivity="false">
+			<AppenderRef ref="rollingFile" />
+		</Logger>
+		 <Root level="warn">
+			<AppenderRef ref="rollingFile" />
+		</Root>  
+	</Loggers>
+</Configuration>
